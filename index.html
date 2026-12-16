@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Muse Video 2 API (Meta Muse Video 2.0): Docs, Pricing, Status &amp; Access</title>
+  <meta name="description" content="Complete developer guide, live API status tracker, cost calculator, and code examples for Meta Muse Video 2 (Muse Video 2.0). Access via VidLab unified API with lowest per-second pricing and $0 failed runs." />
+  <meta name="keywords" content="Muse Video 2 API, Muse Video 2.0 API, Meta Muse Video 2, Meta Muse Video 2.0, MuseVideo 2, Muse Video API pricing, Muse Video 2 API key, Meta Superintelligence Labs Muse Video, VidLab API" />
+  <link rel="canonical" href="https://musevideo2api.com/" />
+  <meta name="robots" content="index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1" />
+  <meta property="og:title" content="Muse Video 2 API (Meta Muse Video 2.0): Docs, Pricing &amp; Status" />
+  <meta property="og:description" content="Track Meta Muse Video 2 (2.0) API availability, estimate multi-shot clip chaining costs, copy working code, and get unified API access on VidLab." />
+  <meta property="og:url" content="https://musevideo2api.com/" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://musevideo2api.com/#website",
+        "url": "https://musevideo2api.com/",
+        "name": "Muse Video 2 API Guide",
+        "description": "Independent developer documentation, pricing tracker, prompt library, and cost estimator for Meta Muse Video 2 (Muse Video 2.0) API."
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://musevideo2api.com/#webpage",
+        "url": "https://musevideo2api.com/",
+        "name": "Muse Video 2 API (Meta Muse Video 2.0): Docs, Pricing, Status & Access",
+        "datePublished": "2026-12-16",
+        "dateModified": "2026-12-16",
+        "inLanguage": "en",
+        "isPartOf": { "@id": "https://musevideo2api.com/#website" }
+      },
+      {
+        "@type": "TechArticle",
+        "headline": "Muse Video 2 API (Meta Muse Video 2.0): Complete Developer Reference & Pricing",
+        "datePublished": "2026-12-16",
+        "dateModified": "2026-12-16",
+        "about": {
+          "@type": "SoftwareApplication",
+          "name": "Meta Muse Video 2",
+          "alternateName": ["Muse Video 2.0", "Meta Muse Video 2.0", "MuseVideo 2", "meta/muse-video-2"],
+          "applicationCategory": "DeveloperApplication"
+        }
+      },
+      {
+        "@type": "HowTo",
+        "name": "How to access the Muse Video 2 API via VidLab",
+        "step": [
+          { "@type": "HowToStep", "position": 1, "name": "Create a VidLab API key", "text": "Sign up at vidlab.ai/models/meta/muse-video-2 to join the Muse Video 2 launch alert and get one prepaid API key that works across 123+ live video models immediately." },
+          { "@type": "HowToStep", "position": 2, "name": "Estimate cost for free", "text": "Call POST https://vidlab.ai/v1/estimate with model meta/muse-video-2 (or any live alternative) to check exact cost before spending." },
+          { "@type": "HowToStep", "position": 3, "name": "Generate and chain clips", "text": "Submit POST https://vidlab.ai/v1/generations, poll GET /v1/generations/{id}?wait=60, and chain outputs from the last frame for multi-shot stories." }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is Meta Muse Video 2 (Muse Video 2.0)?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Muse Video 2 (also searched as Muse Video 2.0, Meta Muse Video 2, or MuseVideo 2) is Meta Superintelligence Labs' generative video model launched on December 16, 2026 alongside Muse Image 2. It moves past short isolated clips to whole-story multi-shot generation with seamless last-frame clip chaining, plain-language scene editing, persistent character and product references, and native synchronized audio."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Where can developers get Muse Video 2 API access?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Meta is rolling out Muse Video 2 across the Meta Model API, Muse app, and unified developer platforms. For pay-per-second unified access without subscriptions and $0 charged on failed runs, developers track and join early access at VidLab (https://vidlab.ai/models/meta/muse-video-2), which also serves 123+ live video models including Seedance 2.5, Kling 4.5 Preview, Wan 4, and Veo 3.1 on the same API key."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What model ID is used for Muse Video 2 API calls?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Common identifiers across documentation and unified APIs include meta/muse-video-2, muse-video-2, and muse-video-2.0. On VidLab, the canonical model ID is meta/muse-video-2 (with first-generation Muse Video tracked at meta/muse-video)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How much does the Muse Video 2 API cost per second?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Meta launched Muse Video 2 on December 16, 2026 without a standalone public per-second API rate card yet. Consumer access sits inside Meta's $20/mo Power and $100/mo Maximum plans, while early third-party gateways price short 5-to-10 second Muse Video clips around $0.012 to $0.03 per second ($0.12 to $0.30 per clip). VidLab guarantees lowest-price pay-per-second routing with free failed runs."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is new in Muse Video 2 compared to Muse Video 1?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Muse Video 1 focused on single 2-to-10 second 720p clips with audio. Muse Video 2 adds seamless last-frame clip extension to build multi-minute continuous stories, plain-language targeted editing that preserves untouched motion and timing, and persistent timestamp-pinned references across cuts."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What resolution and frame rate does Muse Video 2 output?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Muse Video 2 natively outputs 720p video at 24 fps across 16:9, 9:16, 1:1, 4:3, 3:4, 3:2, and 2:3 aspect ratios, optimized for long-range temporal coherence. Developers needing 1080p or 4K masters can chain VidLab Video Upscaler ($0.01/sec) on the same VidLab API key."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does Muse Video 2 support native dialogue and sound effects?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Muse Video 2 generates synchronized spoken dialogue, sound effects, room ambience, and musical score in the same forward pass as video frames, and carries audio continuity across chained clips."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What are the best live API alternatives to Muse Video 2 today?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "If you need production video-with-audio API calls right now on the same endpoint you will use for Muse Video 2, VidLab offers Alibaba Wan 4 Preview from $0.025/s (up to 45s + video edits), Kling 4.5 Preview from $0.049/s (up to 45s), ByteDance Seedance 2.5 from $0.059/s, and Google Veo 3.1 Fast from $0.09/s."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="announce">
+    <strong>Dec 16, 2026 Launch Tracker:</strong> Meta Muse Video 2 (2.0) just dropped. Get lowest-price unified API access + 123 live models on VidLab.
+    <a href="https://vidlab.ai/models/meta/muse-video-2?utm_source=musevideo2api&utm_medium=banner&utm_campaign=launch">Join VidLab Waitlist &rarr;</a>
+  </div>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="/">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>musevideo2api.com</span>
+      </a>
+      <nav class="main-nav" aria-label="Primary">
+        <a href="/" class="active">API &amp; Status</a>
+        <a href="/pricing/">Pricing</a>
+        <a href="/prompts/">Prompts</a>
+        <a href="/vs-seedance-kling-veo/">Compare Models</a>
+      </nav>
+      <a class="btn btn-primary btn-sm" href="https://vidlab.ai/models/meta/muse-video-2?utm_source=musevideo2api&utm_medium=nav&utm_campaign=launch">Get API Key on VidLab</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="hero-meta">
+          <span class="pill pill-live">Released Dec 16, 2026</span>
+          <span class="pill">Meta Superintelligence Labs</span>
+          <span class="pill">Model ID: meta/muse-video-2</span>
+          <span class="pill">720p &middot; 24 fps &middot; Native Audio</span>
+        </div>
+        <h1>Muse Video 2 API (Meta Muse Video 2.0)</h1>
+        <p class="hero-sub">
+          Developer guide, live API provider tracker, multi-shot cost calculator, and copy-paste code for Meta's new <strong>Muse Video 2 (2.0)</strong> model: seamless last-frame clip chaining, plain-language video editing, persistent character references, and synchronized audio.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://vidlab.ai/models/meta/muse-video-2?utm_source=musevideo2api&utm_medium=hero&utm_campaign=launch">Get Muse Video 2 API Access on VidLab &rarr;</a>
+          <a class="btn btn-secondary" href="#calculator">Estimate API Cost</a>
+          <a class="btn btn-secondary" href="/prompts/">Browse Prompt Recipes</a>
+        </div>
+        <div class="kpi-strip">
+          <div class="kpi">
+            <div class="kpi-label">Breakthrough</div>
+            <div class="kpi-val">Multi-Shot Chaining</div>
+            <div class="kpi-note">Extend any clip from last frame</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Native Output</div>
+            <div class="kpi-val">720p &middot; 24 fps</div>
+            <div class="kpi-note">7 aspect ratios + native audio</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Editing Mode</div>
+            <div class="kpi-val">Plain Language</div>
+            <div class="kpi-note">Targeted edits keep timing intact</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Unified API Route</div>
+            <div class="kpi-val">VidLab API</div>
+            <div class="kpi-note">Lowest price &middot; $0 failed runs</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="providers">
+      <div class="container">
+        <h2>Live Muse Video 2 API Provider Tracker</h2>
+        <p class="section-lead">Updated December 16, 2026. Compare direct access, unified pay-per-second APIs, and what is live right now while Meta rolls out v2 capacity.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Provider</th>
+                <th>Muse Video 2 Status</th>
+                <th>Muse Video v1</th>
+                <th>Billing Model</th>
+                <th>Failed Runs</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="row-featured">
+                <td><strong>VidLab API</strong> <span class="pill pill-live" style="margin-left:6px;">Recommended</span></td>
+                <td><span class="pill pill-soon">Onboarding / Waitlist</span></td>
+                <td><span class="pill pill-soon">Onboarding</span></td>
+                <td>Pay-per-second prepaid &middot; lowest price guarantee &middot; 123+ live models</td>
+                <td><strong>$0 billed</strong></td>
+                <td><a class="btn btn-primary btn-sm" href="https://vidlab.ai/models/meta/muse-video-2?utm_source=musevideo2api&utm_medium=table&utm_campaign=launch">Join Launch Access &rarr;</a></td>
+              </tr>
+              <tr>
+                <td><strong>Meta Model API</strong></td>
+                <td><span class="pill pill-live">Staged Rollout</span></td>
+                <td>Limited / App</td>
+                <td>Direct Meta access (standalone v2 per-sec rate card pending)</td>
+                <td>Standard</td>
+                <td><a class="btn btn-secondary btn-sm" href="https://vidlab.ai/cheap/muse-video-2?utm_source=musevideo2api&utm_medium=table">Compare Rates</a></td>
+              </tr>
+              <tr>
+                <td><strong>OpenRouter</strong></td>
+                <td><span class="pill pill-soon">Rolling Out</span></td>
+                <td>Partial</td>
+                <td>Unified aggregator pass-through</td>
+                <td>Provider-dependent</td>
+                <td><a class="btn btn-secondary btn-sm" href="https://vidlab.ai/alternatives/openrouter?utm_source=musevideo2api&utm_medium=table">vs VidLab</a></td>
+              </tr>
+              <tr>
+                <td><strong>APIMart</strong></td>
+                <td><span class="pill">Not listed (404)</span></td>
+                <td>Live (~$0.012-$0.015/s)</td>
+                <td>Credit tiers (Gold/Platinum/Diamond)</td>
+                <td>Refunded</td>
+                <td><a class="btn btn-secondary btn-sm" href="https://vidlab.ai/alternatives/apimart?utm_source=musevideo2api&utm_medium=table">vs VidLab</a></td>
+              </tr>
+              <tr>
+                <td><strong>Meta Consumer App</strong></td>
+                <td><span class="pill pill-live">Rolling Out (UI)</span></td>
+                <td>Live (UI)</td>
+                <td>$20/mo Power or $100/mo Max subscription (no programmatic API)</td>
+                <td>N/A</td>
+                <td><a class="btn btn-secondary btn-sm" href="/pricing/">See Math</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="calculator">
+      <div class="container">
+        <h2>Muse Video 2 Multi-Shot Chain &amp; API Cost Estimator</h2>
+        <p class="section-lead">Estimate total runtime and budget for chained Muse Video 2 narratives vs live audio-native models you can call on VidLab today.</p>
+        <div class="calc-grid">
+          <div class="card">
+            <div class="control-group">
+              <div class="control-label">
+                <span>Seconds per shot</span>
+                <span class="val" id="secLabel">10 seconds</span>
+              </div>
+              <input type="range" id="secInput" min="5" max="10" step="1" value="10" aria-label="Seconds per shot" />
+            </div>
+            <div class="control-group">
+              <div class="control-label">
+                <span>Chained shots (last-frame continuations)</span>
+                <span class="val" id="shotsLabel">3 shots (30s total)</span>
+              </div>
+              <input type="range" id="shotsInput" min="1" max="12" step="1" value="3" aria-label="Number of chained shots" />
+            </div>
+            <div class="control-group">
+              <div class="control-label">
+                <span>Optional 1080p / 4K Upscale (VidLab Upscaler)</span>
+                <span class="val" id="upLabel">Off (720p native)</span>
+              </div>
+              <div class="segmented">
+                <button type="button" class="seg-btn active" data-upscale="0">720p Native ($0)</button>
+                <button type="button" class="seg-btn" data-upscale="0.01">+ VidLab 4K Upscale ($0.01/s)</button>
+              </div>
+            </div>
+            <p style="font-size:12.5px; color:var(--text-dim);">
+              Note: Muse Video 2 estimate uses current market gateway range ($0.015-$0.030/sec) until Meta publishes official v2 API rates. Live VidLab rates for Wan 4, Kling 4.5, Seedance 2.5, and Veo 3.1 Fast are exact published rates on vidlab.ai.
+            </p>
+          </div>
+          <div class="calc-result">
+            <div class="kpi-label">Estimated Muse Video 2 Chain Cost</div>
+            <div class="calc-big" id="museRange">$0.45 - $0.90</div>
+            <div style="font-size:13px; color:var(--text-muted); margin-top:4px;" id="runtimeSummary">30s total video (3 x 10s shots)</div>
+            <div class="calc-rows">
+              <div class="calc-row"><span>Alibaba Wan 4 Preview (live on VidLab)</span><strong id="wanCost">$0.75</strong></div>
+              <div class="calc-row"><span>Kling 4.5 Preview (live on VidLab)</span><strong id="klingCost">$1.47</strong></div>
+              <div class="calc-row"><span>Seedance 2.5 (live on VidLab)</span><strong id="seedCost">$1.77</strong></div>
+              <div class="calc-row"><span>Google Veo 3.1 Fast (live on VidLab)</span><strong id="veoCost">$2.70</strong></div>
+            </div>
+            <a class="btn btn-primary" style="width:100%;" href="https://vidlab.ai/models/meta/muse-video-2?utm_source=musevideo2api&utm_medium=calculator&utm_campaign=launch">Lock In Lowest Pricing on VidLab &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="code">
+      <div class="container">
+        <h2>Call Muse Video 2 (2.0) With One Unified API Shape</h2>
+        <p class="section-lead">Build once against VidLab's unified <code>POST /v1/generations</code> endpoint. Test live today with <code>bytedance/seedance-2.5</code> or <code>kuaishou/kling-4.5-preview</code>, then switch one string to <code>meta/muse-video-2</code> at launch.</p>
+        <div class="code-box">
+          <div class="code-head">
+            <div class="code-tabs" role="tablist">
+              <button type="button" class="tab-btn active" data-tab="curl">cURL</button>
+              <button type="button" class="tab-btn" data-tab="python">Python</button>
+              <button type="button" class="tab-btn" data-tab="ts">TypeScript</button>
+              <button type="button" class="tab-btn" data-tab="agent">AI Agent Skill</button>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" id="copyCodeBtn">Copy Snippet</button>
+          </div>
+          <pre id="codeDisplay"><code>curl -s https://vidlab.ai/v1/generations \
+  -H "Authorization: Bearer $VIDLAB_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "meta/muse-video-2",
+    "prompt": "Tracking shot of a runner crossing a foggy steel bridge at dawn, rhythmic footsteps and distant ferry horn",
+    "aspect_ratio": "16:9",
+    "duration": 10,
+    "audio": true
+  }'
+
+# Long-poll once (or pass webhook_url) - failed runs cost $0
+curl -s "https://vidlab.ai/v1/generations/GEN_ID?wait=60" \
+  -H "Authorization: Bearer $VIDLAB_API_KEY"</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <section id="capabilities">
+      <div class="container">
+        <h2>What Makes Meta Muse Video 2 (2.0) Different</h2>
+        <p class="section-lead">Announced December 16, 2026 by Mark Zuckerberg and Meta Chief AI Officer Alexandr Wang (Meta Superintelligence Labs) alongside Muse Image 2.</p>
+        <div class="grid-3">
+          <div class="card">
+            <h3>Whole-Story Clip Chaining</h3>
+            <p>Extend any clip directly from its last frame. Motion velocity, lighting, wardrobe, and ambient audio carry seamlessly across shots to build multi-minute narratives.</p>
+          </div>
+          <div class="card">
+            <h3>Plain-Language Video Editing</h3>
+            <p>Describe targeted changes in natural English while preserving camera path, timing, length, and untouched elements in the scene.</p>
+          </div>
+          <div class="card">
+            <h3>Persistent Multi-References</h3>
+            <p>Pin characters, branded products, and environments across multiple cuts and timestamps so identity never drifts mid-story.</p>
+          </div>
+          <div class="card">
+            <h3>Native Synchronized Audio</h3>
+            <p>Generates dialogue, foley, ambience, and musical score in the exact same pass as the 24 fps video frames.</p>
+          </div>
+          <div class="card">
+            <h3>7 Aspect Ratios at 720p Native</h3>
+            <p>Supports 16:9, 9:16, 1:1, 4:3, 3:4, 3:2, and 2:3 natively, with clean 1-call upscaling to 1080p or 4K via VidLab Video Upscaler ($0.01/s).</p>
+          </div>
+          <div class="card card-highlight">
+            <h3>Zero Wasted Spend on VidLab</h3>
+            <p>Every request quotes for free via <code>POST /v1/estimate</code>. Failed or rejected generations release their credit hold automatically and cost $0.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="container">
+        <h2>Muse Video 2 API Frequently Asked Questions</h2>
+        <p class="section-lead">Covers all common aliases: Muse Video 2, Muse Video 2.0, Meta Muse Video 2, MuseVideo 2, and Muse Video 1.</p>
+        <div class="faq-list">
+          <details class="faq" open>
+            <summary>What is Meta Muse Video 2 (Muse Video 2.0)?</summary>
+            <p>Muse Video 2 (also searched as Muse Video 2.0, Meta Muse Video 2, or MuseVideo 2) is Meta Superintelligence Labs' generative video model launched on December 16, 2026 alongside Muse Image 2. It moves beyond isolated short clips to whole-story multi-shot generation with last-frame clip chaining, plain-language scene editing, persistent references, and native audio.</p>
+          </details>
+          <details class="faq">
+            <summary>Where can developers get Muse Video 2 API access?</summary>
+            <p>Meta is rolling out Muse Video 2 through the Meta Model API and unified developer platforms. To access it via pay-per-second prepaid billing with no monthly seats and $0 failed runs, join the launch alert at <a href="https://vidlab.ai/models/meta/muse-video-2" style="color:var(--accent); text-decoration:underline;">vidlab.ai/models/meta/muse-video-2</a>. Your VidLab API key also unlocks 123+ live video, image, and audio models immediately.</p>
+          </details>
+          <details class="faq">
+            <summary>What model ID does Muse Video 2 use?</summary>
+            <p>Across developer tools and docs, you will see <code>meta/muse-video-2</code>, <code>muse-video-2</code>, or <code>muse-video-2.0</code>. On VidLab, the canonical ID is <code>meta/muse-video-2</code> (and first-generation Muse Video is tracked at <code>meta/muse-video</code>).</p>
+          </details>
+          <details class="faq">
+            <summary>How much does the Muse Video 2 API cost?</summary>
+            <p>Meta has not yet published a standalone public per-second API rate sheet for v2. Consumer subscriptions run $20/mo (Power) to $100/mo (Maximum), while third-party API gateways price short 5-to-10 second Muse Video clips around $0.012 to $0.03 per second. See our full <a href="/pricing/" style="color:var(--accent); text-decoration:underline;">Muse Video 2 API pricing breakdown</a>.</p>
+          </details>
+          <details class="faq">
+            <summary>What changed between Muse Video 1 and Muse Video 2?</summary>
+            <p>Muse Video 1 generated single 2-to-10 second 720p clips with sound. Muse Video 2 adds seamless last-frame clip extension for multi-minute narrative stories, plain-language targeted editing, and persistent timestamp-pinned character and product references. <a href="/vs-seedance-kling-veo/" style="color:var(--accent); text-decoration:underline;">Read the full comparison</a>.</p>
+          </details>
+          <details class="faq">
+            <summary>Can I run live video-with-audio API calls today while waiting?</summary>
+            <p>Yes. On VidLab you can immediately call Alibaba Wan 4 Preview ($0.025/s), Kling 4.5 Preview ($0.049/s), ByteDance Seedance 2.5 ($0.059/s), and Google Veo 3.1 Fast ($0.09/s) using the exact same <code>POST /v1/generations</code> endpoint and API key.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="cta-band">
+          <div>
+            <h2>One API key for Muse Video 2 + 123 live AI models</h2>
+            <p style="color:var(--text-muted); margin-top:6px;">No monthly subscriptions. Free pre-flight quotes. Failed generations cost $0.</p>
+          </div>
+          <div style="display:flex; gap:12px; flex-wrap:wrap;">
+            <a class="btn btn-primary" href="https://vidlab.ai/models/meta/muse-video-2?utm_source=musevideo2api&utm_medium=footer_cta&utm_campaign=launch">Join Muse Video 2 on VidLab &rarr;</a>
+            <a class="btn btn-secondary" href="https://vidlab.ai/pricing?utm_source=musevideo2api&utm_medium=footer_cta">See Live Model Pricing</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong style="color:var(--text);">musevideo2api.com</strong>
+        <p style="margin-top:4px;">Independent developer hub &amp; API tracker for Meta Muse Video 2 (2.0). Not affiliated with Meta Platforms, Inc.</p>
+      </div>
+      <div class="footer-links">
+        <a href="/">API Tracker</a>
+        <a href="/pricing/">Pricing</a>
+        <a href="/prompts/">Prompts</a>
+        <a href="/vs-seedance-kling-veo/">Comparisons</a>
+        <a href="/llms.txt">llms.txt</a>
+        <a href="https://vidlab.ai/models/meta/muse-video-2">VidLab API</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const secInput = document.getElementById('secInput');
+      const shotsInput = document.getElementById('shotsInput');
+      const secLabel = document.getElementById('secLabel');
+      const shotsLabel = document.getElementById('shotsLabel');
+      const upLabel = document.getElementById('upLabel');
+      const museRange = document.getElementById('museRange');
+      const runtimeSummary = document.getElementById('runtimeSummary');
+      const wanCost = document.getElementById('wanCost');
+      const klingCost = document.getElementById('klingCost');
+      const seedCost = document.getElementById('seedCost');
+      const veoCost = document.getElementById('veoCost');
+      let upscaleRate = 0;
+
+      function fmt(n) { return '$' + n.toFixed(2); }
+      function recalc() {
+        const s = Number(secInput.value);
+        const shots = Number(shotsInput.value);
+        const total = s * shots;
+        secLabel.textContent = s + ' seconds';
+        shotsLabel.textContent = shots + (shots === 1 ? ' shot' : ' shots') + ' (' + total + 's total)';
+        upLabel.textContent = upscaleRate > 0 ? '+$0.01/s 4K upscale' : 'Off (720p native)';
+        const low = total * (0.015 + upscaleRate);
+        const high = total * (0.03 + upscaleRate);
+        museRange.textContent = fmt(low) + ' - ' + fmt(high);
+        runtimeSummary.textContent = total + 's total video (' + shots + ' x ' + s + 's' + (upscaleRate > 0 ? ', upscaled to 4K' : ', 720p native') + ')';
+        wanCost.textContent = fmt(total * (0.025 + upscaleRate));
+        klingCost.textContent = fmt(total * (0.049 + upscaleRate));
+        seedCost.textContent = fmt(total * (0.059 + upscaleRate));
+        veoCost.textContent = fmt(total * (0.09 + upscaleRate));
+      }
+      secInput.addEventListener('input', recalc);
+      shotsInput.addEventListener('input', recalc);
+      document.querySelectorAll('.seg-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.seg-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          upscaleRate = Number(btn.dataset.upscale);
+          recalc();
+        });
+      });
+      recalc();
+
+      const snippets = {
+        curl: `curl -s https://vidlab.ai/v1/generations \\
+  -H "Authorization: Bearer $VIDLAB_API_KEY" \\
+  -H "Content-Type: application/json" \\
+  -d '{
+    "model": "meta/muse-video-2",
+    "prompt": "Tracking shot of a runner crossing a foggy steel bridge at dawn, rhythmic footsteps and distant ferry horn",
+    "aspect_ratio": "16:9",
+    "duration": 10,
+    "audio": true
+  }'
+
+# Long-poll once (or pass webhook_url) - failed runs cost $0
+curl -s "https://vidlab.ai/v1/generations/GEN_ID?wait=60" \\
+  -H "Authorization: Bearer $VIDLAB_API_KEY"`,
+        python: `import os, requests
+
+API_KEY = os.environ["VIDLAB_API_KEY"]
+headers = {"Authorization": f"Bearer {API_KEY}"}
+
+# 1. Free cost estimate (no key needed)
+quote = requests.post("https://vidlab.ai/v1/estimate", json={
+    "model": "meta/muse-video-2",
+    "prompt": "Rainy neon alley tracking shot, wet footsteps and distant traffic",
+    "aspect_ratio": "16:9",
+    "duration": 10
+}).json()
+
+# 2. Submit generation (only billed if it succeeds)
+job = requests.post("https://vidlab.ai/v1/generations", headers=headers, json={
+    "model": "meta/muse-video-2",
+    "prompt": "Rainy neon alley tracking shot, wet footsteps and distant traffic",
+    "aspect_ratio": "16:9",
+    "duration": 10,
+    "audio": True
+}).json()
+
+# 3. Wait for completion
+res = requests.get(f"https://vidlab.ai/v1/generations/{job['id']}?wait=60", headers=headers).json()
+print(res["outputs"][0]["url"])`,
+        ts: `const res = await fetch("https://vidlab.ai/v1/generations", {
+  method: "POST",
+  headers: {
+    "Authorization": \`Bearer \${process.env.VIDLAB_API_KEY}\`,
+    "Content-Type": "application/json",
+  },
+  body: JSON.stringify({
+    model: "meta/muse-video-2",
+    prompt: "Close-up of a barista pouring latte art on a rainy morning, saying 'Fresh roast is ready'",
+    aspect_ratio: "9:16",
+    duration: 10,
+    audio: true,
+  }),
+});
+const { id } = await res.json();
+const done = await fetch(\`https://vidlab.ai/v1/generations/\${id}?wait=60\`, {
+  headers: { "Authorization": \`Bearer \${process.env.VIDLAB_API_KEY}\` },
+}).then(r => r.json());
+console.log(done.outputs[0].url);`,
+        agent: `# Give Claude Code, Codex, or Cursor access to Muse Video 2 + 123 live models:
+# Point your coding agent to the VidLab Agent Skill:
+
+https://vidlab.ai/SKILL.md
+
+# Your agent automatically discovers models via GET /v1/models,
+# checks free estimates via POST /v1/estimate, submits jobs,
+# and downloads finished MP4s with zero wasted spend.`
+      };
+      const codeDisplay = document.getElementById('codeDisplay');
+      const copyBtn = document.getElementById('copyCodeBtn');
+      let currentTab = 'curl';
+      document.querySelectorAll('.tab-btn').forEach(tab => {
+        tab.addEventListener('click', () => {
+          document.querySelectorAll('.tab-btn').forEach(t => t.classList.remove('active'));
+          tab.classList.add('active');
+          currentTab = tab.dataset.tab;
+          codeDisplay.textContent = snippets[currentTab];
+        });
+      });
+      copyBtn.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(snippets[currentTab]);
+          copyBtn.textContent = 'Copied';
+          setTimeout(() => { copyBtn.textContent = 'Copy Snippet'; }, 1500);
+        } catch (e) {}
+      });
+    })();
+  </script>
+</body>
+</html>
