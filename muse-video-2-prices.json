@@ -2,42 +2,64 @@
   "model": "muse-video-2",
   "provider": "VidLab API",
   "currency": "USD",
-  "usd_per_second": 0.0844,
-  "checked_at": "2026-12-17T10:40:03.707Z",
-  "source": "https://vidlab.ai/v1/estimate",
+  "usd_per_second": 0.03,
+  "checked_at": null,
+  "source": "https://musevideo2api.com/cheap-muse-video-2-api/",
   "method": "POST",
   "input": {
     "resolution": "720p",
     "prompt": "Slow push toward a coffee cup at sunrise",
     "duration": "use seconds from each row"
   },
-  "scope": "Text to video, no input video. One free estimate per duration. Batch totals calculated for 100 successful clips.",
+  "scope": "720p text-to-video with no video input. Arithmetic examples at the announced rate, in USD. Confirm with the live estimate before paying.",
   "calculator": "https://musevideo2api.com/cheap-muse-video-2-api/#budget",
-  "quotes": [
+  "status": "announced",
+  "estimate_url": "https://vidlab.ai/v1/estimate",
+  "comparison": [
+    {
+      "provider": "fal.ai",
+      "usd_per_second": 0.08,
+      "url": "https://fal.ai/models/meta/muse-video-2/text-to-video"
+    },
+    {
+      "provider": "Meta Model API",
+      "usd_per_second": 0.08,
+      "url": "https://dev.meta.ai/docs/pricing-rate-limits#muse-video-pricing"
+    },
+    {
+      "provider": "OpenRouter",
+      "usd_per_second": 0.08,
+      "url": "https://openrouter.ai/meta/muse-video-2",
+      "standard_card_top_up_fee_percent": 5.5,
+      "minimum_card_fee_usd": 0.8,
+      "fee_url": "https://openrouter.ai/docs/faq"
+    }
+  ],
+  "examples": [
     {
       "seconds": 4,
-      "clip_usd": 0.3376,
-      "hundred_clips_usd": 33.76
+      "clip_usd": 0.12,
+      "hundred_clips_usd": 12
     },
     {
       "seconds": 5,
-      "clip_usd": 0.422,
-      "hundred_clips_usd": 42.2
+      "clip_usd": 0.15,
+      "hundred_clips_usd": 15
     },
     {
       "seconds": 10,
-      "clip_usd": 0.844,
-      "hundred_clips_usd": 84.4
+      "clip_usd": 0.3,
+      "hundred_clips_usd": 30
     },
     {
       "seconds": 15,
-      "clip_usd": 1.266,
-      "hundred_clips_usd": 126.6
+      "clip_usd": 0.45,
+      "hundred_clips_usd": 45
     },
     {
       "seconds": 30,
-      "clip_usd": 2.532,
-      "hundred_clips_usd": 253.2
+      "clip_usd": 0.9,
+      "hundred_clips_usd": 90
     }
   ]
 }

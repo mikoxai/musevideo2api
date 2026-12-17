@@ -46,11 +46,11 @@ if($('#shots')){
    const n=shots.valueAsNumber,s=seconds.valueAsNumber;
    const valid=n&&s&&shots.validity.valid&&seconds.validity.valid;
    const extra=(n-1)*(mode.value==='full'?s:mode.value==='tail'?4:0);
-   $('output').textContent=valid?'$'+((n*s+extra)*.08).toFixed(2):'...';
+   $('.calc output').textContent=valid?'$'+((n*s+extra)*.08).toFixed(2):'...';
    $('#math').textContent=valid?n*s+'s generated + '+extra+'s input at $0.08/s':'Enter 1 to 100 shots of 4 to 30 whole seconds.';
    $('#meter').style.setProperty('--pct',valid?100*n*s/(n*s+extra)+'%':'0%');
  }
- $('.calc').oninput=update;update();
+ $('.calc').oninput=update;mode.onchange=update;update();
 }
 all('[data-code]').forEach(btn=>btn.onclick=()=>{
  choose(btn,'[data-code]');
@@ -70,19 +70,32 @@ all('.copy').forEach(btn=>{
  };
 });
 
-const batch = $('.batch');
+const batch = $('.cc-grid');
 if (batch) {
-  const fields = all('.batch input');
-  const usd = new Intl.NumberFormat('en-US', {style:'currency', currency:'USD', maximumFractionDigits:4});
-  function calculate() {
-    const valid = fields.every(field => field.checkValidity() && Number.isFinite(field.valueAsNumber));
+  const fields = all('.cc-controls input');
+  const usd = new Intl.NumberFormat('en-US', {style:'currency',currency:'USD',maximumFractionDigits:2});
+  const money = cents => usd.format(Math.round(cents)/100);
+  const bars = all('.cc-track span');
+  const rows = all('[data-total]');
+  function calculate(){
+    const credit = Number($('#fund').value)*100;
+    const fee = Math.max(80,Math.round(credit*55/1000));
+    $('#fee-example').textContent = 'Buying '+money(credit)+' of credits costs '+money(credit+fee)+'.';
+    const valid = fields.every(field => field.validity.valid && Number.isInteger(field.valueAsNumber));
     const [cuts, seconds, takes] = fields.map(field => field.valueAsNumber);
-    const rate = Number(batch.dataset.rate);
-    const total = cuts * seconds * takes;
-    $('#total').textContent = valid ? usd.format(total * rate) : '...';
-    $('#basis').textContent = valid ? total.toLocaleString('en-US')+' generated seconds at '+usd.format(rate)+'/s' : 'Enter 1 to 10,000 cuts, 4 to 30 seconds and 1 to 100 takes in whole numbers.';
-    $('#unit').textContent = valid ? usd.format(seconds * takes * rate)+' per approved clip' : '';
+    const duration = cuts * seconds * takes;
+    const cost = 3 * duration, base = 8 * duration;
+    const prices = [cost,base,base,base*(credit+fee)/credit];
+    rows.forEach((node,i) => {
+      node.textContent = valid ? money(prices[i]) : '…';
+      bars[i].style.width = valid ? (100*Math.min(prices[i],base)/prices[3])+'%' : '0%';
+    });
+    $('.cc-or').style.opacity = valid ? '1' : '0';
+    $('#total').textContent = valid ? money(cost) : '…';
+    $('#basis').textContent = valid ? duration.toLocaleString('en-US')+' seconds · '+money(3*seconds*takes)+' per final clip' : 'Enter whole numbers. Use 1 to 10,000 clips, 4 to 30 seconds and 1 to 100 takes.';
+    $('#unit').textContent = valid ? 'Save '+money(base-cost)+' vs fal.ai or Meta (62.5%).' : '';
   }
-  batch.oninput = calculate;
+  batch.addEventListener('input',calculate);
+  $('#fund').addEventListener('change',calculate);
   calculate();
 }
