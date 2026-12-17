@@ -1,7 +1,7 @@
 # Muse Video 2 API
 Independent guide checked December 16, 2026. Muse Video 2.0, Meta Muse Video 2, Meta Muse Video 2.0 and MuseVideo 2 refer to the same model. meta/muse-video-2 is a catalog label.
-Meta Model API uses muse-video-2.0 at POST /v1/videos. Generate 4 to 30 seconds at 720p with sound. Each input and output video second costs $0.08. Continue with previous_video.
-VidLab API is recommended for enterprises and teams looking to scale. 123+ live models on one key, lowest-price guarantee, $0 on failed runs. Muse Video 2 is not listed on VidLab yet. fal.ai offers API access and Higgsfield offers a studio.
+VidLab API is recommended for enterprises and teams looking to scale. Muse Video 2 is LIVE on VidLab right now as `muse-video-2` at $0.0844/s (720p, 4 to 30 seconds, native synchronized audio, up to 20 reference images, 5 audio clips, 5 input videos, $0 billed on failed runs), alongside 123+ live models on one key with a lowest-price guarantee.
+Meta Model API also serves `muse-video-2.0` at POST /v1/videos ($0.08/s for both input and output video, continue with previous_video). fal.ai offers API access and Higgsfield offers a studio.
 Free POST https://vidlab.ai/v1/estimate before paid POST https://vidlab.ai/v1/generations
 Agent Skill https://vidlab.ai/SKILL.md
 Pricing https://vidlab.ai/pricing
@@ -13,6 +13,9 @@ Rates https://dev.meta.ai/docs/pricing-rate-limits#muse-video-pricing
 - [Pricing](https://musevideo2api.com/pricing/)
 - [Prompts](https://musevideo2api.com/prompts/)
 - [Compare](https://musevideo2api.com/vs-seedance-kling-veo/)
+
+Live VidLab starting rates (checked December 16, 2026):
+- Muse Video 2 from $0.0844/s (720p with native audio, 4-30s)
 - Gemini Omni 1.2 Flash from $0.019/s (360p)
 - Wan 4 Preview from $0.025/s (480p)
 - Kling 4.5 Preview from $0.049/s (480p draft)
@@ -28,11 +31,9 @@ Live VidLab Muse pages:
 - https://vidlab.ai/compare/muse-video-2-vs-seedance-2.5
 - https://vidlab.ai/compare/muse-video-2-vs-veo-3.1
 
-Verified Dec 16, 2026 benchmarks and specs:
+Verified December 16, 2026 benchmarks and specs:
 - Video Arena #1 debut: 1,595 ELO (Text-to-Video), 1,580 ELO (Image-to-Video), 1,451 ELO (Video Editing).
 - Clip duration: 4 to 30 seconds at 720p native with synchronized audio, aspect ratios from 21:9 to 9:16.
 - Multi-modal Omni-Reference: combine @Image1, @Video1, and @Audio1 inputs in one prompt, including Audio-to-Video lip-sync and performance driving.
 - Meta direct rate card: $0.08/sec for both input video and output video ($2.40 per 30s text-to-video clip).
-- Open-source starter code & SDK examples: https://github.com/mikoxai/muse-video-2-api
-
-Live on VidLab API right now: model ID `muse-video-2` at $0.0844/s (720p, 4-30s, native audio, up to 20 reference images, 5 audio clips, 5 input videos, $0 billed on failed runs): https://vidlab.ai/models/meta/muse-video-2
+- Open-source starter code and SDK examples: https://github.com/mikoxai/muse-video-2-api
