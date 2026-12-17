@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Muse Video 2 API Key &amp; Quickstart | cURL, Python &amp; TypeScript</title><meta name="description" content="Get a live Muse Video 2 API key in 60 seconds. Copy tested cURL, Python, TypeScript and AI Agent Skill requests for VidLab API ($0.0844/s, $0 failed runs) and Meta Model API."><link rel="canonical" href="https://musevideo2api.com/api-key/">
+<meta property="og:title" content="Muse Video 2 API Key &amp; Quickstart | cURL, Python &amp; TypeScript"><meta property="og:type" content="website"><meta property="og:url" content="https://musevideo2api.com/api-key/"><meta property="og:image" content="https://research.meta.ai/media/visual-check-k8r4/o-keepers/v1?resource=poster"><meta property="og:description" content="Get a live Muse Video 2 API key in 60 seconds. Copy tested cURL, Python, TypeScript and AI Agent Skill requests for VidLab API ($0.0844/s, $0 failed runs) and Meta Model API."><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://research.meta.ai"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Instrument+Serif:ital@0;1&amp;display=swap" rel="stylesheet">
+<link href="/styles.css?v=film4" rel="stylesheet"><script defer src="/guide.js?v=film4"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "Muse Video API Guide", "url": "https://musevideo2api.com/", "@id": "https://musevideo2api.com/#site"}, {"@type": "WebPage", "name": "Muse Video 2 API Key & Quickstart | cURL, Python & TypeScript", "description": "Get a live Muse Video 2 API key in 60 seconds. Copy tested cURL, Python, TypeScript and AI Agent Skill requests for VidLab API ($0.0844/s, $0 failed runs) and Meta Model API.", "url": "https://musevideo2api.com/api-key/", "isPartOf": {"@id": "https://musevideo2api.com/#site"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Overview", "item": "https://musevideo2api.com/"}, {"@type": "ListItem", "position": 2, "name": "API Key & Quickstart", "item": "https://musevideo2api.com/api-key/"}]}, {"@type": "HowTo", "name": "How to get a Muse Video 2 API key and generate your first video", "step": [{"@type": "HowToStep", "position": 1, "name": "Create your API key", "text": "Sign up on VidLab API (recommended for enterprises and scaling teams) at https://vidlab.ai/api-keys to get one bearer token covering muse-video-2 ($0.0844/s) and 123+ live models, or request direct access on Meta Model API."}, {"@type": "HowToStep", "position": 2, "name": "Verify cost for free with POST /v1/estimate", "text": "Send model muse-video-2 with your prompt, duration (4 to 30 seconds), and aspect_ratio to https://vidlab.ai/v1/estimate with no API key required."}, {"@type": "HowToStep", "position": 3, "name": "Submit POST /v1/generations with Idempotency-Key and max_cost_usd", "text": "Send your authorized POST request with an Idempotency-Key header and a max_cost_usd spend cap. Failed runs cost $0."}, {"@type": "HowToStep", "position": 4, "name": "Long-poll GET /v1/generations/{id}?wait=60 and download the MP4", "text": "Wait cleanly with ?wait=60 or configure a webhook_url, then download the returned 720p MP4 with native synchronized audio."}]}]}</script></head>
+<body><header><a class="brand" href="/" aria-label="Muse Video API home"><svg width="34" height="30" viewBox="0 0 34 30" aria-hidden="true"><path fill="currentColor" d="M0 27 10 3h6L6 27zm9 0L19 3h6L15 27zm9 0L28 3h6L24 27z"/></svg>Muse Video <small>API</small></a><nav><a href="/">Overview</a><a href="/pricing/">Pricing</a><a href="/cheap-muse-video-2-api/">Cheap API</a><a href="/api-key/" aria-current="page">API Key</a><a href="/benchmarks/">Benchmarks</a><a href="/prompts/">Prompts</a><a href="/vs-seedance-kling-veo/">Compare</a></nav><a class="btn" href="https://vidlab.ai/api-keys">Get VidLab API Key ↗</a></header>
+<main><div class="intro"><h1>API key &amp; <i>quickstart</i></h1><div><p>Go from zero to a rendered 720p Muse Video 2 MP4 with synchronized sound in four API calls.</p><a href="#code">Copy working code ↓</a> <a href="#params">Full parameter spec ↓</a></div></div>
+
+<section id="steps"><h2><small>01</small>Four steps to <i>first clip</i></h2><article class="step"><h3>1. Create a bearer token</h3><p><b>VidLab API is recommended for enterprises and teams looking to scale.</b> Create a prepaid key at <a href="https://vidlab.ai/api-keys">vidlab.ai/api-keys ↗</a> with no monthly subscription. The same key runs <code>muse-video-2</code> ($0.0844/s) plus 123+ live video, image, audio and upscaler models. You can also apply for direct access via <a href="https://dev.meta.ai/docs/muse-video">Meta Model API ↗</a>.</p></article><article class="step"><h3>2. Quote before spending</h3><p>Call <code>POST https://vidlab.ai/v1/estimate</code> with no key to verify exact cost (a 5-second 720p clip quotes at <code>$0.422</code>; a 10-second clip quotes at <code>$0.844</code>).</p></article><article class="step"><h3>3. Submit with safety headers</h3><p>Include a unique <code>Idempotency-Key</code> header on every new job and a <code>max_cost_usd</code> guardrail in the body. If a run fails or is rejected, VidLab releases the hold automatically ($0 charged).</p></article><article class="step"><h3>4. Long-poll or receive a webhook</h3><p>Poll <code>GET /v1/generations/{id}?wait=60</code> instead of hammering short loops, or pass <code>webhook_url</code> for production pipelines.</p></article></section>
+
+<section id="code"><h2><small>02</small>End-to-end <i>code</i></h2><p>Tested against live <code>https://vidlab.ai/v1/models/muse-video-2</code> on December 17, 2026.</p><div class="code"><div class="tabs"><button aria-pressed="true" data-code="0">cURL (Full Flow)</button><button aria-pressed="false" data-code="1">Python</button><button aria-pressed="false" data-code="2">TypeScript</button><button aria-pressed="false" data-code="3">AI Agent Skill</button><button aria-pressed="false" data-code="4">Meta Model API</button><button class="copy">Copy</button></div><pre><code># 1) Free quote (no key needed) -> returns price_usd: 0.422
+curl -sS https://vidlab.ai/v1/estimate \
+  -H 'Content-Type: application/json' \
+  -d '{"model":"muse-video-2","input":{"prompt":"Rain on a neon diner window at night, gentle jazz inside","duration":5,"aspect_ratio":"16:9"}}'
+
+# 2) Submit generation ($0 on failed runs)
+GEN_ID=$(curl -sS https://vidlab.ai/v1/generations \
+  -H "Authorization: Bearer $VIDLAB_API_KEY" \
+  -H "Idempotency-Key: muse2-$(date +%s)" \
+  -H 'Content-Type: application/json' \
+  -d '{"model":"muse-video-2","max_cost_usd":0.50,"input":{"prompt":"Rain on a neon diner window at night, gentle jazz inside","duration":5,"aspect_ratio":"16:9"}}' \
+  | jq -r '.data.id')
+
+# 3) Long-poll until succeeded
+curl -sS "https://vidlab.ai/v1/generations/${GEN_ID}?wait=60" \
+  -H "Authorization: Bearer $VIDLAB_API_KEY"</code></pre><pre hidden><code>import os, time, uuid, requests
+
+API = "https://vidlab.ai/v1"
+KEY = os.environ["VIDLAB_API_KEY"]
+headers = {"Authorization": f"Bearer {KEY}", "Content-Type": "application/json"}
+
+payload = {
+    "model": "muse-video-2",
+    "max_cost_usd": 0.50,
+    "input": {
+        "prompt": "Rain on a neon diner window at night, gentle jazz inside",
+        "duration": 5,
+        "aspect_ratio": "16:9",
+    },
+}
+
+# Free pre-flight estimate
+est = requests.post(f"{API}/estimate", json={"model": payload["model"], "input": payload["input"]}, timeout=20).json()
+print("Estimated USD:", est["data"]["price_usd"])
+
+# Submit with idempotency key
+job = requests.post(
+    f"{API}/generations",
+    headers={**headers, "Idempotency-Key": str(uuid.uuid4())},
+    json=payload,
+    timeout=30,
+).json()["data"]
+
+# Long-poll until done
+while job["status"] not in ("succeeded", "failed", "canceled"):
+    job = requests.get(f"{API}/generations/{job['id']}?wait=60", headers=headers, timeout=75).json()["data"]
+
+print("Status:", job["status"], "Outputs:", job.get("outputs"))</code></pre><pre hidden><code>const API = "https://vidlab.ai/v1";
+const KEY = process.env.VIDLAB_API_KEY!;
+const headers = { Authorization: `Bearer ${KEY}`, "Content-Type": "application/json" };
+
+const input = {
+  prompt: "Rain on a neon diner window at night, gentle jazz inside",
+  duration: 5,
+  aspect_ratio: "16:9",
+};
+
+// 1. Free estimate
+const est = await fetch(`${API}/estimate`, {
+  method: "POST",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify({ model: "muse-video-2", input }),
+}).then((r) => r.json());
+console.log("Estimated USD:", est.data.price_usd);
+
+// 2. Submit generation
+let job = (await fetch(`${API}/generations`, {
+  method: "POST",
+  headers: { ...headers, "Idempotency-Key": crypto.randomUUID() },
+  body: JSON.stringify({ model: "muse-video-2", max_cost_usd: 0.5, input }),
+}).then((r) => r.json())).data;
+
+// 3. Long-poll
+while (!["succeeded", "failed", "canceled"].includes(job.status)) {
+  job = (await fetch(`${API}/generations/${job.id}?wait=60`, { headers }).then((r) => r.json())).data;
+}
+console.log(job.status, job.outputs);</code></pre><pre hidden><code>Read https://vidlab.ai/SKILL.md.
+Discover live schema with GET https://vidlab.ai/v1/models/muse-video-2.
+Quote a 5-second 16:9 Muse Video 2 shot via POST /v1/estimate.
+Report price_usd and stop before spending unless approved.</code></pre><pre hidden><code># Direct Meta Model API request ($0.08/s output + $0.08/s input video)
+curl -sS https://api.meta.ai/v1/videos \
+  -H "Authorization: Bearer $MODEL_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "muse-video-2.0",
+    "prompt": "Rain on a neon diner window at night, gentle jazz inside",
+    "duration": 5,
+    "ratio": "16:9"
+  }'</code></pre></div></section>
+
+<section id="params"><h2><small>03</small>Live parameter <i>schema</i></h2><p>Exact parameters returned by live <code>GET https://vidlab.ai/v1/models/muse-video-2</code>.</p><div class="scroll" tabindex="0" role="region" aria-label="Muse Video 2 parameter schema"><table><thead><tr><th>Field</th><th>Values / Limits</th><th>Notes</th></tr></thead><tbody><tr><th scope="row"><code>model</code></th><td><code>muse-video-2</code></td><td>Live operational ID on VidLab (<code>muse-video-2.0</code> on Meta Model API)</td></tr><tr><th scope="row"><code>prompt</code></th><td>Required, up to 20,000 chars</td><td>Describe shot, dialogue in quotes, camera path and room tone</td></tr><tr><th scope="row"><code>duration</code></th><td>Integer 4 to 30 seconds</td><td>Single-take range; chain clips for longer stories</td></tr><tr><th scope="row"><code>aspect_ratio</code></th><td><code>16:9</code>, <code>9:16</code>, <code>1:1</code>, <code>4:3</code>, <code>3:4</code>, <code>21:9</code></td><td>720p native output at 24 fps with synchronized audio</td></tr><tr><th scope="row"><code>images</code></th><td>Up to 20 files (JPEG/PNG/WebP, 20 MB each)</td><td>Pair with <code>image_mode: "first_frame" | "reference"</code></td></tr><tr><th scope="row"><code>videos</code></th><td>Up to 5 files (MP4/MOV/WebM, 100 MB, 4-30s total)</td><td>Pair with <code>video_task: "reference" | "edit" | "extend"</code></td></tr><tr><th scope="row"><code>audios</code></th><td>Up to 5 files (MP3/WAV/OGG/M4A, 30 MB, 1-300s)</td><td>Audio-to-Video performance, vocals, music, or voice refs</td></tr></tbody></table></div><a href="/omni-reference-guide/">See Omni-Reference payload examples (@Image1, @Video1, @Audio1) →</a></section>
+
+<section id="guides"><h2><small>04</small>More Muse 2 <i>guides</i></h2><div class="hub"><a href="/cheap-muse-video-2-api/">Cheapest Muse Video 2 API →</a><a href="/benchmarks/">Video Arena #1 Benchmarks →</a><a href="/omni-reference-guide/">Omni-Reference &amp; Audio Guide →</a><a href="/muse-video-2-vs-muse-video-1/">Muse Video 2 vs Muse Video 1 →</a><a href="/muse-image-2-workflow/">Muse Image 2 + Video 2 Pipeline →</a><a href="/prompts/">8 Copy-Paste Prompt Recipes →</a></div></section>
+
+<aside><h2>Get your key <i>now</i></h2><div><a class="btn" href="https://vidlab.ai/api-keys">Create VidLab API Key ↗</a> <a href="https://vidlab.ai/models/meta/muse-video-2">Open Model Playground ↗</a></div></aside>
+</main><footer><a class="brand" href="/" aria-label="Muse Video API home"><svg width="34" height="30" viewBox="0 0 34 30" aria-hidden="true"><path fill="currentColor" d="M0 27 10 3h6L6 27zm9 0L19 3h6L15 27zm9 0L28 3h6L24 27z"/></svg>Muse Video <small>API</small></a><p>Independent developer guide. Unaffiliated with Meta.<br>Updated 17 December 2026 · <a href="/cheap-muse-video-2-api/">Cheap API</a> · <a href="/api-key/">API Key</a> · <a href="/benchmarks/">Benchmarks</a> · <a href="/omni-reference-guide/">Omni-Reference</a> · <a href="/muse-video-2-vs-muse-video-1/">v2 vs v1</a> · <a href="/muse-image-2-workflow/">Muse Image 2</a></p><a href="/llms.txt">llms.txt</a></footer></body></html>
