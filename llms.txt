@@ -34,3 +34,5 @@ Verified Dec 16, 2026 benchmarks and specs:
 - Multi-modal Omni-Reference: combine @Image1, @Video1, and @Audio1 inputs in one prompt, including Audio-to-Video lip-sync and performance driving.
 - Meta direct rate card: $0.08/sec for both input video and output video ($2.40 per 30s text-to-video clip).
 - Open-source starter code & SDK examples: https://github.com/mikoxai/muse-video-2-api
+
+Live on VidLab API right now: model ID `muse-video-2` at $0.0844/s (720p, 4-30s, native audio, up to 20 reference images, 5 audio clips, 5 input videos, $0 billed on failed runs): https://vidlab.ai/models/meta/muse-video-2
