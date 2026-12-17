@@ -145,3 +145,4 @@ section p{font-size:16px}
 aside h2{margin-bottom:18px}
 aside{font-size:14px;padding:32px 0}
 }
+.batch .result output{font-size:clamp(26px,4.2vw,56px);overflow-wrap:anywhere}.batch>div{min-width:0}.batch label{flex-wrap:wrap}

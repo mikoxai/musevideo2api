@@ -1,0 +1,43 @@
+{
+  "model": "muse-video-2",
+  "provider": "VidLab API",
+  "currency": "USD",
+  "usd_per_second": 0.0844,
+  "checked_at": "2026-12-17T10:40:03.707Z",
+  "source": "https://vidlab.ai/v1/estimate",
+  "method": "POST",
+  "input": {
+    "resolution": "720p",
+    "prompt": "Slow push toward a coffee cup at sunrise",
+    "duration": "use seconds from each row"
+  },
+  "scope": "Text to video, no input video. One free estimate per duration. Batch totals calculated for 100 successful clips.",
+  "calculator": "https://musevideo2api.com/cheap-muse-video-2-api/#budget",
+  "quotes": [
+    {
+      "seconds": 4,
+      "clip_usd": 0.3376,
+      "hundred_clips_usd": 33.76
+    },
+    {
+      "seconds": 5,
+      "clip_usd": 0.422,
+      "hundred_clips_usd": 42.2
+    },
+    {
+      "seconds": 10,
+      "clip_usd": 0.844,
+      "hundred_clips_usd": 84.4
+    },
+    {
+      "seconds": 15,
+      "clip_usd": 1.266,
+      "hundred_clips_usd": 126.6
+    },
+    {
+      "seconds": 30,
+      "clip_usd": 2.532,
+      "hundred_clips_usd": 253.2
+    }
+  ]
+}

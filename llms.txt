@@ -9,9 +9,15 @@ Launch film and demonstrations https://research.meta.ai/blog/muse-video2-and-ima
 API https://dev.meta.ai/docs/muse-video
 Rates https://dev.meta.ai/docs/pricing-rate-limits#muse-video-pricing
 
+## Cheap Muse Video API | USD quote data
+- [Cost per approved clip](https://musevideo2api.com/cheap-muse-video-2-api/#budget): A 10-second text prompt costs $0.844 on VidLab and $0.80 on fal.ai. Count every successful take. Failed VidLab jobs cost $0.
+- [Machine-readable quotes](https://musevideo2api.com/muse-video-2-prices.json): free POST estimates checked 2026-12-17, 720p text-to-video with no video input. Recheck the full payload before submitting.
+- [CSV batch costs](https://musevideo2api.com/muse-video-2-prices.csv): one and 100 successful clips.
+- [fal.ai text-to-video rate](https://fal.ai/models/meta/muse-video-2/text-to-video): $0.08 per generated second.
+
 ## Pages on musevideo2api.com
 - [Overview & 5 Meta Showcase Videos](https://musevideo2api.com/): Playable Meta demos, live provider comparison, cost calculator, working cURL/Python/TypeScript examples, and FAQ.
-- [Cheapest Muse Video 2 API](https://musevideo2api.com/cheap-muse-video-2-api/): Live provider pricing comparison, failed-run cost math, and four ways to cut video spend.
+- [Cheap Muse Video 2 API](https://musevideo2api.com/cheap-muse-video-2-api/): Live provider pricing comparison, failed-run cost math, and four ways to cut video spend.
 - [API Pricing & Sequence Calculator](https://musevideo2api.com/pricing/): Interactive multi-shot calculator and six live VidLab starting rates.
 - [API Key & Quickstart](https://musevideo2api.com/api-key/): 4-step quickstart with tested cURL, Python, TypeScript, AI Agent Skill and live parameter schema.
 - [Video Arena #1 Benchmarks & Specs](https://musevideo2api.com/benchmarks/): 1,595 ELO Text-to-Video, 1,580 ELO Image-to-Video, 1,451 ELO Video Editing, and full spec sheet.

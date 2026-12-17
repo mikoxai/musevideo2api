@@ -40,7 +40,7 @@ if (video) {
     start();
   });
 }
-if($('.calc')){
+if($('#shots')){
  const shots=$('#shots'),seconds=$('#sec'),mode=$('#mode');
  function update(){
    const n=shots.valueAsNumber,s=seconds.valueAsNumber;
@@ -69,3 +69,20 @@ all('.copy').forEach(btn=>{
   setTimeout(()=>btn.textContent=label,1800);
  };
 });
+
+const batch = $('.batch');
+if (batch) {
+  const fields = all('.batch input');
+  const usd = new Intl.NumberFormat('en-US', {style:'currency', currency:'USD', maximumFractionDigits:4});
+  function calculate() {
+    const valid = fields.every(field => field.checkValidity() && Number.isFinite(field.valueAsNumber));
+    const [cuts, seconds, takes] = fields.map(field => field.valueAsNumber);
+    const rate = Number(batch.dataset.rate);
+    const total = cuts * seconds * takes;
+    $('#total').textContent = valid ? usd.format(total * rate) : '...';
+    $('#basis').textContent = valid ? total.toLocaleString('en-US')+' generated seconds at '+usd.format(rate)+'/s' : 'Enter 1 to 10,000 cuts, 4 to 30 seconds and 1 to 100 takes in whole numbers.';
+    $('#unit').textContent = valid ? usd.format(seconds * takes * rate)+' per approved clip' : '';
+  }
+  batch.oninput = calculate;
+  calculate();
+}
