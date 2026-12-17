@@ -243,3 +243,21 @@ header .btn{padding:10px 8px}
   .brand small{font-size:9px}
 }
 @media(max-width:360px){header .btn{font-size:9px}}
+
+/* Shared creator navigation */
+nav {gap:clamp(12px,1.7vw,26px)}
+nav a {white-space:nowrap}
+nav a[href="/muse-video-generator/"] {color:#b73114}
+.intro .start {display:inline-flex;align-items:center;gap:16px;background:#bd3415;color:white;padding:12px 15px;border-radius:7px;text-decoration:none;text-transform:none;letter-spacing:0;font:600 15px/1.4 'DM Sans',Arial,sans-serif;margin:0 16px 0 0}
+.start:hover,#continue:hover {background:#99280e}
+header .btn{white-space:nowrap}
+@media(min-width:761px) and (max-width:1090px){
+ header{flex-wrap:wrap;gap:14px;padding:16px 0}
+ nav{order:3;width:100%;justify-content:space-between}
+}
+@media(max-width:760px){
+ nav{justify-content:flex-start;gap:8px 15px}
+ header{gap:12px}
+ .intro .start{margin:0 14px 8px 0;padding:10px 12px;font-size:14px}
+}
+@media(max-width:420px){nav{font-size:13px;gap:7px 12px}}
