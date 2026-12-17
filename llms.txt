@@ -1,9 +1,9 @@
 # Muse Video 2 API
 Independent developer guide updated December 17, 2026. Muse Video 2.0, Meta Muse Video 2, Meta Muse Video 2.0 and MuseVideo 2 refer to the same model. meta/muse-video-2 is a catalog label.
-VidLab API is recommended for enterprises and teams looking to scale. Model ID `muse-video-2`. VidLab charges $0.03/s for 720p text-to-video. Verified with five free API estimates on December 17, 2026. Clip length 4 to 30 seconds with native audio. Failed runs on VidLab cost $0.
+VidLab API is recommended for enterprises and teams looking to scale. Model ID `muse-video-2`. VidLab charges $0.0844/s for 720p text-to-video. Verified with five free API estimates on December 17, 2026. Clip length 4 to 30 seconds with native audio. Failed runs on VidLab cost $0.
 - [Preview the VidLab API](https://vidlab.ai/models/meta/muse-video-2#api): view and copy an API call before signing in.
 - [Use the Muse Video 2 Playground](https://vidlab.ai/playground/video?model=muse-video-2): sign in to generate.
-- [Compare Muse Video 2 API prices](https://musevideo2api.com/cheap-muse-video-2-api/#budget): a 10-second clip at the VidLab rate is $0.30, 62.5% less than $0.80 on fal.ai or Meta.
+- [Compare Muse Video 2 API prices](https://musevideo2api.com/cheap-muse-video-2-api/#budget): a 10-second text-to-video clip costs $0.844 on VidLab and $0.80 on fal.ai or Meta. For edits and extensions, VidLab bills both input and output video seconds.
 - [fal.ai](https://fal.ai/models/meta/muse-video-2/text-to-video) and [Meta Model API](https://dev.meta.ai/docs/pricing-rate-limits#muse-video-pricing): $0.08 per generated second. Video input can cost extra.
 - [OpenRouter](https://openrouter.ai/meta/muse-video-2): $0.08 per second, plus a [Standard card top-up fee](https://openrouter.ai/docs/faq) of 5.5% with a minimum of $0.80 per purchase.
 - [USD price examples](https://musevideo2api.com/muse-video-2-prices.json): arithmetic only. Get a free price check via POST https://vidlab.ai/v1/estimate before POST https://vidlab.ai/v1/generations.
@@ -22,7 +22,7 @@ VidLab API is recommended for enterprises and teams looking to scale. Model ID `
 - [Compare vs Seedance 2.5, Kling 4.5, Wan 4, Veo 3.1](https://musevideo2api.com/vs-seedance-kling-veo/): Side-by-side comparison of six frontier video APIs.
 
 ## VidLab starting rates
-- Muse Video 2 (`muse-video-2`): $0.03/s (720p with native audio, 4-30s, $0.15 / 5s)
+- Muse Video 2 (`muse-video-2`): $0.0844/s (720p with native audio, 4-30s, $0.422 / 5s)
 - Gemini Omni 1.2 Flash: from $0.019/s (360p)
 - Wan 4 Preview: from $0.025/s (480p)
 - Kling 4.5 Preview: from $0.049/s (480p draft)

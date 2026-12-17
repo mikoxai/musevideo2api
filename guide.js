@@ -73,8 +73,8 @@ all('.copy').forEach(btn=>{
 const batch = $('.cc-grid');
 if (batch) {
   const fields = all('.cc-controls input');
-  const usd = new Intl.NumberFormat('en-US', {style:'currency',currency:'USD',maximumFractionDigits:2});
-  const money = cents => usd.format(Math.round(cents)/100);
+  const usd = new Intl.NumberFormat('en-US', {style:'currency',currency:'USD',minimumFractionDigits:2,maximumFractionDigits:4});
+  const money = cents => usd.format(cents/100);
   const bars = all('.cc-track span');
   const rows = all('[data-total]');
   function calculate(){
@@ -84,16 +84,16 @@ if (batch) {
     const valid = fields.every(field => field.validity.valid && Number.isInteger(field.valueAsNumber));
     const [cuts, seconds, takes] = fields.map(field => field.valueAsNumber);
     const duration = cuts * seconds * takes;
-    const cost = 3 * duration, base = 8 * duration;
+    const cost = 844 * duration / 100, base = 8 * duration;
     const prices = [cost,base,base,base*(credit+fee)/credit];
     rows.forEach((node,i) => {
       node.textContent = valid ? money(prices[i]) : '…';
-      bars[i].style.width = valid ? (100*Math.min(prices[i],base)/prices[3])+'%' : '0%';
+      bars[i].style.width = valid ? (100*(i===3 ? base : prices[i])/Math.max(...prices))+'%' : '0%';
     });
     $('.cc-or').style.opacity = valid ? '1' : '0';
     $('#total').textContent = valid ? money(cost) : '…';
-    $('#basis').textContent = valid ? duration.toLocaleString('en-US')+' seconds · '+money(3*seconds*takes)+' per final clip' : 'Enter whole numbers. Use 1 to 10,000 clips, 4 to 30 seconds and 1 to 100 takes.';
-    $('#unit').textContent = valid ? 'Save '+money(base-cost)+' vs fal.ai or Meta (62.5%).' : '';
+    $('#basis').textContent = valid ? duration.toLocaleString('en-US')+' seconds · '+money(844*seconds*takes/100)+' per final clip' : 'Enter whole numbers. Use 1 to 10,000 clips, 4 to 30 seconds and 1 to 100 takes.';
+    $('#unit').textContent = valid ? 'The same batch costs '+money(base)+' on fal.ai or Meta.' : '';
   }
   batch.addEventListener('input',calculate);
   $('#fund').addEventListener('change',calculate);
