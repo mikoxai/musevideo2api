@@ -18,3 +18,12 @@ Rates https://dev.meta.ai/docs/pricing-rate-limits#muse-video-pricing
 - Kling 4.5 Preview from $0.049/s (480p draft)
 - Seedance 2.5 from $0.059/s (480p with video input)
 - Veo 3.1 Fast from $0.09/s (720p without audio)
+
+Live VidLab Muse pages:
+- https://vidlab.ai/models/meta/muse-video-2
+- https://vidlab.ai/models/meta/muse-video
+- https://vidlab.ai/models/meta/muse-image-2
+- https://vidlab.ai/cheap/muse-video-2
+- https://vidlab.ai/compare/muse-video-2-vs-muse-video
+- https://vidlab.ai/compare/muse-video-2-vs-seedance-2.5
+- https://vidlab.ai/compare/muse-video-2-vs-veo-3.1
