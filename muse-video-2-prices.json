@@ -3,7 +3,7 @@
   "provider": "VidLab API",
   "currency": "USD",
   "usd_per_second": 0.03,
-  "checked_at": null,
+  "checked_at": "2026-12-17T11:22:19.031Z",
   "source": "https://musevideo2api.com/cheap-muse-video-2-api/",
   "method": "POST",
   "input": {
@@ -11,9 +11,9 @@
     "prompt": "Slow push toward a coffee cup at sunrise",
     "duration": "use seconds from each row"
   },
-  "scope": "720p text-to-video with no video input. Arithmetic examples at the announced rate, in USD. Confirm with the live estimate before paying.",
+  "scope": "720p text-to-video without video input. VidLab clip prices are live estimates in USD. Batch prices multiply each estimate by 100. Check your exact input before generating.",
   "calculator": "https://musevideo2api.com/cheap-muse-video-2-api/#budget",
-  "status": "announced",
+  "status": "live",
   "estimate_url": "https://vidlab.ai/v1/estimate",
   "comparison": [
     {
