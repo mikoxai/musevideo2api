@@ -27,3 +27,10 @@ Live VidLab Muse pages:
 - https://vidlab.ai/compare/muse-video-2-vs-muse-video
 - https://vidlab.ai/compare/muse-video-2-vs-seedance-2.5
 - https://vidlab.ai/compare/muse-video-2-vs-veo-3.1
+
+Verified Dec 16, 2026 benchmarks and specs:
+- Video Arena #1 debut: 1,595 ELO (Text-to-Video), 1,580 ELO (Image-to-Video), 1,451 ELO (Video Editing).
+- Clip duration: 4 to 30 seconds at 720p native with synchronized audio, aspect ratios from 21:9 to 9:16.
+- Multi-modal Omni-Reference: combine @Image1, @Video1, and @Audio1 inputs in one prompt, including Audio-to-Video lip-sync and performance driving.
+- Meta direct rate card: $0.08/sec for both input video and output video ($2.40 per 30s text-to-video clip).
+- Open-source starter code & SDK examples: https://github.com/mikoxai/muse-video-2-api
