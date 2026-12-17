@@ -10,3 +10,8 @@
 /llms.txt
   Content-Type: text/plain; charset=utf-8
   Cache-Control: public, max-age=0, must-revalidate
+
+/player/ridge
+  ! X-Frame-Options
+  Content-Security-Policy: default-src 'none'; style-src 'self'; img-src 'self'; media-src https://research.meta.ai https://*.fbcdn.net; frame-ancestors https://vidlab.ai https://musevideo2api.com; base-uri 'none'; form-action 'none'
+  X-Robots-Tag: noindex
