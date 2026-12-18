@@ -41,8 +41,9 @@ if (video) {
     start();
   });
 }
-// Keep both calculators in cents. Input video costs 8.44 cents per second on both sides of the edit.
-const standard = 3, videoRate = 8.44, comparisonRate = 8;
+// Keep both calculators in cents. The VidLab rate changes at midnight UTC.
+const standard = 3, comparisonRate = 8;
+const newRateAt = Date.parse('2027-01-01T00:00:00Z');
 const usd = new Intl.NumberFormat('en-US', {style:'currency',currency:'USD',minimumFractionDigits:2,maximumFractionDigits:4});
 const money = cents => usd.format(cents/100);
 if($('#shots')){
@@ -55,6 +56,7 @@ if($('#shots')){
    $('#math').textContent=valid?n*s+'s generated + '+extra+'s input at $0.08/s':'Enter 1 to 100 shots of 4 to 30 whole seconds.';
    if(vidlab){
      // The first shot has no video input. Each continuation bills its source and its new footage.
+     const videoRate = Date.now() < newRateAt ? 8 : 8.8;
      const initial = extra ? s : n*s;
      const linked = n*s - initial + extra;
      const total = standard*initial + videoRate*linked;
@@ -65,6 +67,9 @@ if($('#shots')){
    $('#meter').style.setProperty('--pct',valid?100*n*s/(n*s+extra)+'%':'0%');
  }
  $('.calc').oninput=update;mode.onchange=update;update();
+ const remaining = newRateAt - Date.now();
+ if (remaining > 0 && remaining < 2147483647) setTimeout(update, remaining);
+ document.addEventListener('visibilitychange', update);
 }
 all('[data-code]').forEach(btn=>btn.onclick=()=>{
  choose(btn,'[data-code]');

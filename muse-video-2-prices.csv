@@ -1,6 +1,6 @@
-seconds,clip_usd,hundred_clips_usd,rate_status,usd_per_second,mode,extended_refs_usd_per_output_second,video_usd_per_input_second,video_usd_per_output_second
-4,0.12,12.00,live,0.03,720p text-to-video,0.0844,0.0844,0.0844
-5,0.15,15.00,live,0.03,720p text-to-video,0.0844,0.0844,0.0844
-10,0.30,30.00,live,0.03,720p text-to-video,0.0844,0.0844,0.0844
-15,0.45,45.00,live,0.03,720p text-to-video,0.0844,0.0844,0.0844
-30,0.90,90.00,live,0.03,720p text-to-video,0.0844,0.0844,0.0844
+seconds,clip_usd,hundred_clips_usd,rate_status,usd_per_second,mode,extended_refs_usd_per_output_second,video_usd_per_input_second,video_usd_per_output_second,extended_and_video_rates_change_utc,extended_refs_usd_per_output_second_after_change,video_usd_per_input_second_after_change,video_usd_per_output_second_after_change,standard_backup_usd_per_output_second
+4,0.12,12.00,live,0.03,720p text-to-video,0.08,0.08,0.08,2027-01-01T00:00:00Z,0.088,0.088,0.088,0.05
+5,0.15,15.00,live,0.03,720p text-to-video,0.08,0.08,0.08,2027-01-01T00:00:00Z,0.088,0.088,0.088,0.05
+10,0.30,30.00,live,0.03,720p text-to-video,0.08,0.08,0.08,2027-01-01T00:00:00Z,0.088,0.088,0.088,0.05
+15,0.45,45.00,live,0.03,720p text-to-video,0.08,0.08,0.08,2027-01-01T00:00:00Z,0.088,0.088,0.088,0.05
+30,0.90,90.00,live,0.03,720p text-to-video,0.08,0.08,0.08,2027-01-01T00:00:00Z,0.088,0.088,0.088,0.05

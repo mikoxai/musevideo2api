@@ -3,7 +3,7 @@
   "provider": "VidLab API",
   "currency": "USD",
   "usd_per_second": 0.03,
-  "checked_at": "2026-12-17T21:02:50.048Z",
+  "checked_at": "2026-12-18T02:13:54.864Z",
   "source": "https://musevideo2api.com/cheap-muse-video-2-api/",
   "method": "POST",
   "input": {
@@ -69,12 +69,24 @@
     },
     "extended_references": {
       "inputs": "Uploaded audio or 11 to 20 images, without video input",
-      "usd_per_output_second": 0.0844
+      "usd_per_output_second": 0.08,
+      "valid_before_utc": "2027-01-01T00:00:00Z",
+      "from_utc": {
+        "starts_at": "2027-01-01T00:00:00Z",
+        "usd_per_output_second": 0.088
+      }
     },
     "video_input": {
       "inputs": "Video references, edits and extensions",
-      "usd_per_input_second": 0.0844,
-      "usd_per_output_second": 0.0844
+      "usd_per_input_second": 0.08,
+      "usd_per_output_second": 0.08,
+      "valid_before_utc": "2027-01-01T00:00:00Z",
+      "from_utc": {
+        "starts_at": "2027-01-01T00:00:00Z",
+        "usd_per_input_second": 0.088,
+        "usd_per_output_second": 0.088
+      }
     }
-  }
+  },
+  "standard_backup_usd_per_output_second": 0.05
 }
